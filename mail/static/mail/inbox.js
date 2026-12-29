@@ -7,7 +7,13 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelector('#compose').addEventListener('click', compose_email);
 
   // By default, load the inbox
-  load_mailbox('inbox');
+  if (document.querySelector('#compose').addEventListener('click', compose_email)) {
+    if (document.querySelector('#send-email').addEventListener('click', () => load_mailbox('sent'))) {
+      load_mailbox('sent');
+    }
+  } else {
+    load_mailbox('inbox');
+  }
 });
 
 function compose_email() {
@@ -20,8 +26,6 @@ function compose_email() {
   document.querySelector('#compose-recipients').value = '';
   document.querySelector('#compose-subject').value = '';
   document.querySelector('#compose-body').value = '';
-
-  // document.querySelector('#send-email').addEventListener('click', () => load_mailbox('sent'));
 }
 
 function load_mailbox(mailbox) {
