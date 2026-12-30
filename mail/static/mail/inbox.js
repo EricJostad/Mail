@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
   //     load_mailbox('sent');
   //   }
   // } else {
-  load_mailbox('sent');
+  load_mailbox('inbox');
 });
 
 function compose_email() {
