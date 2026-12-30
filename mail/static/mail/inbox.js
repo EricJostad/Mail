@@ -7,11 +7,6 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelector('#compose').addEventListener('click', compose_email);
 
   // By default, load the inbox
-  // if (document.querySelector('#compose').addEventListener('click', compose_email)) {
-  //   if (document.querySelector('#send-email').addEventListener('click', () => load_mailbox('sent'))) {
-  //     load_mailbox('sent');
-  //   }
-  // } else {
   load_mailbox('inbox');
 });
 
