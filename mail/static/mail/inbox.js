@@ -6,6 +6,9 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelector('#archived').addEventListener('click', () => load_mailbox('archive'));
   document.querySelector('#compose').addEventListener('click', compose_email);
 
+  // Logic to send user to their Sent mailbox when the Submit button is clicked on the Compose Email view. Commenting out for now.
+  // document.querySelector('#send-email').addEventListener('click', () => load_mailbox('sent'));
+
   // By default, load the inbox
   load_mailbox('inbox');
 });
