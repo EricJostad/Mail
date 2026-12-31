@@ -9,10 +9,6 @@ document.addEventListener('DOMContentLoaded', function () {
   // Execute send_email function when user submits compose email form. 
   document.querySelector('#compose-form').addEventListener('submit', send_email);
 
-
-  // Logic to send user to their Sent mailbox when the Submit button is clicked on the Compose Email view. Commenting out for now.
-  // document.querySelector('#send-email').addEventListener('click', () => load_mailbox('sent'));
-
   // By default, load the inbox
   load_mailbox('inbox');
 });
@@ -51,7 +47,12 @@ function send_email(submitEvent) {
       body: document.querySelector('#compose-body').value
     })
   })
-    .then(response => response.json())
+    .then(response => {
+      if (response.status === 201) {
+        load_mailbox('sent');
+      }
+      return response.json();
+    })
     .then(result => {
       console.log(result);
     });
